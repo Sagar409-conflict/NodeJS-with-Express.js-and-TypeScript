@@ -1,0 +1,27 @@
+<h2>Welcome to {{companyName}}!</h2>
+<p>Hi {{firstName}},</p>
+<p>
+  Thank you for creating an account with us. To get started, please verify your email address by
+  clicking the button below.
+</p>
+
+<div class="btn-container">
+  <a href="{{verificationUrl}}" class="btn">Verify Email Address</a>
+</div>
+
+<div class="info-box">
+  <p>
+    <strong>Security Note:</strong> This verification link will expire in {{expirationHours}} hours
+    for your security.
+  </p>
+</div>
+
+<p>If the button doesn't work, you can copy and paste this link into your browser:</p>
+<p style="word-break: break-all; color: #667eea">{{verificationUrl}}</p>
+
+<p>If you didn't create an account with us, please ignore this email.</p>
+
+<p>
+  Best regards,<br />
+  The {{companyName}} Team
+</p>

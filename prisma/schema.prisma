@@ -1,0 +1,17 @@
+// Prisma schema example
+// You can add more models as needed
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id    String @id @default(uuid())
+  name  String
+  email String @unique
+}

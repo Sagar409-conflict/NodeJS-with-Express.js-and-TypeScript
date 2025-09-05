@@ -1,0 +1,24 @@
+import { Router } from 'express';
+
+import paymentRoutes from './payment/paymentRoutes';
+import cacheRoutes from './cache/cacheRoutes';
+import emailRoutes from './email/emailRoutes';
+import smsRoutes from './sms/smsRoutes';
+import userRoutes from './user/userRoutes';
+import fileRoutes from './file/fileRoutes';
+
+const router = Router();
+
+router.get('/health', (req, res) => {
+  res.json({ status: 'OK' });
+});
+
+// Pipeline: mount all service routes
+router.use('/payment', paymentRoutes);
+router.use('/cache', cacheRoutes);
+router.use('/email', emailRoutes);
+router.use('/sms', smsRoutes);
+router.use('/auth', userRoutes);
+router.use('/files', fileRoutes);
+
+export default router;
