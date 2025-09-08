@@ -1,0 +1,54 @@
+{
+  "GENERAL.INTERNAL_ERROR": "An internal server error occurred. Please try again later.",
+  "GENERAL.NOT_IMPLEMENTED": "This feature is not implemented yet.",
+  "GENERAL.BAD_REQUEST": "Invalid request. Please check your input and try again.",
+  "GENERAL.VALIDATION_ERROR": "There was a validation error. Please check your input.",
+  "GENERAL.RESOURCE_NOT_FOUND": "The requested resource could not be found.",
+  "GENERAL.RESOURCE_EXISTS": "This resource already exists.",
+
+  "AUTH.UNAUTHORIZED": "You must be logged in to access this resource.",
+  "AUTH.FORBIDDEN": "You do not have permission to access this resource.",
+  "AUTH.INVALID_CREDENTIALS": "Invalid email or password.",
+  "AUTH.INVALID_TOKEN": "Your authentication token is invalid.",
+  "AUTH.EXPIRED_TOKEN": "Your authentication token has expired. Please log in again.",
+  "AUTH.EMAIL_NOT_VERIFIED": "You must verify your email before accessing this resource.",
+  "AUTH.ACCOUNT_DEACTIVATED": "Your account has been deactivated.",
+
+  "USER.NOT_FOUND": "User not found.",
+  "USER.ALREADY_EXISTS": "User already exists.",
+  "USER.EMAIL_EXISTS": "A user with this email already exists.",
+  "USER.USERNAME_EXISTS": "This username is already taken.",
+  "USER.INVALID_PASSWORD": "The password provided is incorrect.",
+  "USER.PASSWORD_MISMATCH": "The passwords do not match.",
+  "USER.PASSWORD_POLICY": "Password does not meet the security requirements.",
+  "USER.WELCOME": "Welcome, {name}! Your account has been set up successfully.",
+  "USER.LOGIN": "Welcome, {name}! You're logged in now.",
+
+  "FILE.UPLOAD_FAILED": "File upload failed. Please try again.",
+  "FILE.INVALID_TYPE": "The file type is not supported.",
+  "FILE.SIZE_EXCEEDED": "The file size exceeds the maximum allowed limit.",
+  "FILE.NOT_FOUND": "The requested file could not be found.",
+  "FILE.PERMISSION_DENIED": "You do not have permission to access this file.",
+  "FILE.DELETE_FAILED": "Failed to delete the file. Please try again later.",
+
+  "DATABASE.CONNECTION_ERROR": "Could not connect to the database. Please try again later.",
+  "DATABASE.QUERY_FAILED": "Database operation failed. Please try again later.",
+  "DATABASE.TRANSACTION_FAILED": "Database transaction failed. Please try again later.",
+  "DATABASE.CONSTRAINT_VIOLATION": "The operation could not be completed due to database constraints.",
+
+  "SERVICE.UNAVAILABLE": "A required service is currently unavailable. Please try again later.",
+  "SERVICE.TIMEOUT": "The operation timed out. Please try again later.",
+  "SERVICE.RATE_LIMIT": "You have reached the rate limit for this operation. Please try again later.",
+  "SERVICE.INVALID_RESPONSE": "Received an invalid response from an external service.",
+
+  "RATE_LIMIT.EXCEEDED": "Too many requests. Please try again later.",
+  "RATE_LIMIT.IP_BLOCKED": "Your IP address has been temporarily blocked due to excessive requests.",
+
+  "RESPONSE.OK": "Request processed successfully.",
+  "RESPONSE.CREATED": "Resource created successfully.",
+  "RESPONSE.UPDATED": "Resource updated successfully.",
+  "RESPONSE.DELETED": "Resource deleted successfully.",
+  "RESPONSE.NO_CONTENT": "",
+  "RESPONSE.FETCHED": "Data fetched successfully.",
+  "RESPONSE.UPLOADED": "File uploaded successfully."
+}

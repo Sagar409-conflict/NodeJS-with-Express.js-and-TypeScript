@@ -11,19 +11,26 @@ import {
   ResetPasswordInput,
 } from '../validators/userValidators';
 import { AuthUtils } from '../utils/authUtils';
-import { AppError } from '../utils/AppError';
+import {
+  AuthenticationError,
+  ConflictError,
+  NotFoundError,
+  ValidationError,
+  ServiceUnavailableError,
+} from '../utils/errorClasses';
+import { ErrorCode } from '../constants/errorCodes';
 
 class UserService {
   async register(userData: RegisterInput): Promise<UserResponse> {
     // Check if user already exists
     const existingUserByEmail = await userRepository.findByEmail(userData.email);
     if (existingUserByEmail) {
-      throw new AppError('User with this email already exists', 409);
+      throw new ConflictError(ErrorCode.USER.EMAIL_EXISTS, { email: userData.email });
     }
 
     const existingUserByUsername = await userRepository.findByUsername(userData.username);
     if (existingUserByUsername) {
-      throw new AppError('Username is already taken', 409);
+      throw new ConflictError(ErrorCode.USER.USERNAME_EXISTS, { username: userData.username });
     }
 
     // Hash password
@@ -68,30 +75,31 @@ class UserService {
 
   async login(loginData: LoginInput): Promise<LoginResponse> {
     // Find user by email
+
     const user = await userRepository.findByEmail(loginData.email);
     if (!user) {
-      throw new AppError('Invalid email or password', 401);
+      throw new AuthenticationError(ErrorCode.AUTH.INVALID_CREDENTIALS);
     }
 
     // Check if user is active
     if (!user.isActive) {
-      throw new AppError('Account is deactivated', 401);
+      throw new AuthenticationError(ErrorCode.AUTH.ACCOUNT_DEACTIVATED);
     }
 
     // Check if user is verified
     if (!user.isVerified) {
-      throw new AppError('Email is not verified', 401);
+      throw new AuthenticationError(ErrorCode.AUTH.EMAIL_NOT_VERIFIED);
     }
 
     // Verify password
     if (!user.password) {
-      throw new AppError('Invalid email or password', 401);
+      throw new AuthenticationError(ErrorCode.AUTH.INVALID_CREDENTIALS);
     }
 
     // Verify password
     const isPasswordValid = await AuthUtils.comparePassword(loginData.password, user.password);
     if (!isPasswordValid) {
-      throw new AppError('Invalid email or password', 401);
+      throw new AuthenticationError(ErrorCode.AUTH.INVALID_CREDENTIALS);
     }
 
     // Generate tokens
@@ -124,11 +132,11 @@ class UserService {
 
       const user = await userRepository.findById(decoded.userId);
       if (!user || !user.isActive) {
-        throw new AppError('Invalid refresh token', 401);
+        throw new AuthenticationError(ErrorCode.AUTH.INVALID_TOKEN, { userId: decoded.userId });
       }
 
       if (user.refreshToken !== refreshToken) {
-        throw new AppError('Invalid refresh token', 401);
+        throw new AuthenticationError(ErrorCode.AUTH.INVALID_TOKEN);
       }
 
       // Generate new tokens
@@ -152,7 +160,7 @@ class UserService {
         refreshToken: newRefreshToken,
       };
     } catch (error) {
-      throw new AppError('Invalid refresh token', 401);
+      throw new AuthenticationError(ErrorCode.AUTH.INVALID_TOKEN);
     }
   }
 
@@ -186,8 +194,11 @@ class UserService {
         text,
         html,
       });
-    } catch (emailError) {
-      throw new AppError('Failed to send reset email', 500);
+    } catch (emailError: any) {
+      throw new ServiceUnavailableError(ErrorCode.SERVICE.UNAVAILABLE, {
+        service: 'email',
+        error: emailError.message || 'Unknown email error',
+      });
     }
   }
 
@@ -196,7 +207,9 @@ class UserService {
 
     const user = await userRepository.findByResetToken(hashedToken);
     if (!user) {
-      throw new AppError('Invalid or expired reset token', 400);
+      throw new ValidationError(ErrorCode.AUTH.INVALID_TOKEN, [
+        { field: 'token', message: 'Reset token is invalid or has expired' },
+      ]);
     }
 
     // Hash new password
@@ -213,12 +226,14 @@ class UserService {
   async changePassword(userId: string, changePasswordData: ChangePasswordInput): Promise<void> {
     const user = await userRepository.findById(userId);
     if (!user) {
-      throw new AppError('User not found', 404);
+      throw new NotFoundError(ErrorCode.USER.NOT_FOUND, { userId });
     }
 
     // Verify current password
     if (!user.password) {
-      throw new AppError('Password not set for this account', 400);
+      throw new ValidationError(ErrorCode.USER.INVALID_PASSWORD, [
+        { field: 'currentPassword', message: 'Password not set for this account' },
+      ]);
     }
 
     const isCurrentPasswordValid = await AuthUtils.comparePassword(
@@ -226,7 +241,9 @@ class UserService {
       user.password,
     );
     if (!isCurrentPasswordValid) {
-      throw new AppError('Current password is incorrect', 400);
+      throw new ValidationError(ErrorCode.USER.INVALID_PASSWORD, [
+        { field: 'currentPassword', message: 'Current password is incorrect' },
+      ]);
     }
 
     // Hash new password
@@ -242,7 +259,7 @@ class UserService {
   async getProfile(userId: string): Promise<UserResponse> {
     const user = await userRepository.findById(userId);
     if (!user) {
-      throw new AppError('User not found', 404);
+      throw new NotFoundError(ErrorCode.USER.NOT_FOUND, { userId });
     }
 
     return AuthUtils.sanitizeUser(user);
@@ -251,7 +268,7 @@ class UserService {
   async updateProfile(userId: string, updateData: Partial<UserResponse>): Promise<UserResponse> {
     const user = await userRepository.findById(userId);
     if (!user) {
-      throw new AppError('User not found', 404);
+      throw new NotFoundError(ErrorCode.USER.NOT_FOUND, { userId });
     }
 
     // Remove sensitive fields from update data
@@ -259,7 +276,10 @@ class UserService {
 
     const updatedUser = await userRepository.update(userId, allowedUpdateData);
     if (!updatedUser) {
-      throw new AppError('Failed to update user', 500);
+      throw new ServiceUnavailableError(ErrorCode.GENERAL.INTERNAL_ERROR, {
+        operation: 'update_user',
+        userId,
+      });
     }
 
     return AuthUtils.sanitizeUser(updatedUser);
@@ -278,7 +298,9 @@ class UserService {
 
     const user = await userRepository.findByEmailVerificationToken(hashedToken);
     if (!user) {
-      throw new AppError('Invalid or expired verification token', 400);
+      throw new ValidationError(ErrorCode.AUTH.INVALID_TOKEN, [
+        { field: 'token', message: 'Verification token is invalid or has expired' },
+      ]);
     }
 
     await userRepository.verifyEmail(user.id);

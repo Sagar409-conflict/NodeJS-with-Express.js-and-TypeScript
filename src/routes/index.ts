@@ -6,6 +6,7 @@ import emailRoutes from './email/emailRoutes';
 import smsRoutes from './sms/smsRoutes';
 import userRoutes from './user/userRoutes';
 import fileRoutes from './file/fileRoutes';
+import exampleRoutes from './exampleRoutes';
 
 const router = Router();
 
@@ -20,5 +21,6 @@ router.use('/email', emailRoutes);
 router.use('/sms', smsRoutes);
 router.use('/auth', userRoutes);
 router.use('/files', fileRoutes);
+router.use('/examples', exampleRoutes);
 
 export default router;

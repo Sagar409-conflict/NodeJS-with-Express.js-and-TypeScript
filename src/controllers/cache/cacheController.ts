@@ -1,21 +1,52 @@
-import { Request, Response, NextFunction } from 'express';
+import { Request, Response } from 'express';
 import { setCache, getCache } from '../../services/redisService';
+import { asyncHandler } from '../../utils/asyncHandler';
+import { sendResponse, ResponseMessageKey } from '../../utils/response';
+import { ValidationError, NotFoundError } from '../../utils/errorClasses';
+import { ErrorCode } from '../../constants/errorCodes';
 
-export async function setCacheController(req: Request, res: Response, next: NextFunction) {
-  try {
-    const { key, value, ttl } = req.body;
-    await setCache(key, value, ttl);
-    res.json({ success: true });
-  } catch (err) {
-    next(err);
-  }
-}
+export const setCacheController = asyncHandler(async (req: Request, res: Response) => {
+  const { key, value, ttl } = req.body;
 
-export async function getCacheController(req: Request, res: Response, next: NextFunction) {
-  try {
-    const value = await getCache(req.params.key);
-    res.json({ key: req.params.key, value });
-  } catch (err) {
-    next(err);
+  // Validate required cache fields
+  if (!key) {
+    throw new ValidationError(ErrorCode.GENERAL.VALIDATION_ERROR, [
+      { field: 'key', message: 'Cache key is required' },
+    ]);
   }
-}
+
+  if (value === undefined) {
+    throw new ValidationError(ErrorCode.GENERAL.VALIDATION_ERROR, [
+      { field: 'value', message: 'Cache value is required' },
+    ]);
+  }
+
+  await setCache(key, value, ttl);
+  return sendResponse(res, {
+    messageKey: 'CACHE.SET_SUCCESS',
+  });
+});
+
+export const getCacheController = asyncHandler(async (req: Request, res: Response) => {
+  const { key } = req.params;
+
+  if (!key) {
+    throw new ValidationError(ErrorCode.GENERAL.VALIDATION_ERROR, [
+      { field: 'key', message: 'Cache key is required' },
+    ]);
+  }
+
+  const value = await getCache(key);
+
+  if (value === null) {
+    throw new NotFoundError(ErrorCode.GENERAL.RESOURCE_NOT_FOUND, {
+      key,
+      resourceType: 'cache',
+    });
+  }
+
+  return sendResponse(res, {
+    messageKey: 'CACHE.GET_SUCCESS',
+    data: { key, value },
+  });
+});

@@ -9,8 +9,12 @@ import { AppDataSource } from './config/typeorm';
 import routes from './routes';
 import { errorHandler } from './middlewares/errorHandler';
 import logger from './config/logger';
+import errorMonitoringService from './services/errorMonitoringService';
 
 const app = express();
+
+// Initialize error monitoring service
+errorMonitoringService.initialize();
 
 // Middleware
 app.use(express.json({ limit: '10mb' }));
@@ -38,12 +42,16 @@ app.use(`/${uploadsDir}`, express.static(path.join(process.cwd(), uploadsDir)));
 app.use('/api/v1', routes);
 
 // 404 handler
-app.use('*', (req, res) => {
-  res.status(404).json({
-    success: false,
-    error: 'Route not found',
-    status: 404,
-  });
+app.use('*', (req, res, next) => {
+  const { NotFoundError } = require('./utils/errorClasses');
+  const { ErrorCode } = require('./constants/errorCodes');
+
+  next(
+    new NotFoundError(ErrorCode.GENERAL.RESOURCE_NOT_FOUND, {
+      path: req.originalUrl,
+      method: req.method,
+    }),
+  );
 });
 
 // Error handling middleware

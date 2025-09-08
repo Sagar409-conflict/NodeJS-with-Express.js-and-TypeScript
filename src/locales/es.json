@@ -1,0 +1,44 @@
+{
+  "GENERAL.INTERNAL_ERROR": "Se produjo un error interno del servidor. Por favor, inténtelo de nuevo más tarde.",
+  "GENERAL.NOT_IMPLEMENTED": "Esta función aún no está implementada.",
+  "GENERAL.BAD_REQUEST": "Solicitud no válida. Por favor, verifique su entrada e inténtelo de nuevo.",
+  "GENERAL.VALIDATION_ERROR": "Hubo un error de validación. Por favor, verifique su entrada.",
+  "GENERAL.RESOURCE_NOT_FOUND": "No se pudo encontrar el recurso solicitado.",
+
+  "AUTH.UNAUTHORIZED": "Debe iniciar sesión para acceder a este recurso.",
+  "AUTH.FORBIDDEN": "No tiene permiso para acceder a este recurso.",
+  "AUTH.INVALID_CREDENTIALS": "Correo electrónico o contraseña no válidos.",
+  "AUTH.INVALID_TOKEN": "Su token de autenticación no es válido.",
+  "AUTH.EXPIRED_TOKEN": "Su token de autenticación ha caducado. Por favor, inicie sesión de nuevo.",
+  "AUTH.EMAIL_NOT_VERIFIED": "Debe verificar su correo electrónico antes de acceder a este recurso.",
+  "AUTH.ACCOUNT_DEACTIVATED": "Su cuenta ha sido desactivada.",
+
+  "USER.NOT_FOUND": "Usuario no encontrado.",
+  "USER.ALREADY_EXISTS": "El usuario ya existe.",
+  "USER.EMAIL_EXISTS": "Ya existe un usuario con este correo electrónico.",
+  "USER.USERNAME_EXISTS": "Este nombre de usuario ya está en uso.",
+  "USER.INVALID_PASSWORD": "La contraseña proporcionada es incorrecta.",
+  "USER.PASSWORD_MISMATCH": "Las contraseñas no coinciden.",
+  "USER.PASSWORD_POLICY": "La contraseña no cumple con los requisitos de seguridad.",
+  "USER.WELCOME": "¡Bienvenido, {name}! Su cuenta se ha configurado con éxito.",
+  "USER.LOGIN": "¡Bienvenido, {name}! Ahora ha iniciado sesión.",
+
+  "FILE.UPLOAD_FAILED": "La carga del archivo falló. Por favor, inténtelo de nuevo.",
+  "FILE.INVALID_TYPE": "El tipo de archivo no es compatible.",
+  "FILE.SIZE_EXCEEDED": "El tamaño del archivo excede el límite máximo permitido.",
+  "FILE.NOT_FOUND": "No se pudo encontrar el archivo solicitado.",
+  "FILE.PERMISSION_DENIED": "No tiene permiso para acceder a este archivo.",
+
+  "DATABASE.CONNECTION_ERROR": "No se pudo conectar a la base de datos. Por favor, inténtelo de nuevo más tarde.",
+  "DATABASE.QUERY_FAILED": "La operación de la base de datos falló. Por favor, inténtelo de nuevo más tarde.",
+  "DATABASE.TRANSACTION_FAILED": "La transacción de la base de datos falló. Por favor, inténtelo de nuevo más tarde.",
+  "DATABASE.CONSTRAINT_VIOLATION": "La operación no se pudo completar debido a restricciones de la base de datos.",
+
+  "SERVICE.UNAVAILABLE": "Un servicio requerido no está disponible actualmente. Por favor, inténtelo de nuevo más tarde.",
+  "SERVICE.TIMEOUT": "La operación se agotó. Por favor, inténtelo de nuevo más tarde.",
+  "SERVICE.RATE_LIMIT": "Ha alcanzado el límite de velocidad para esta operación. Por favor, inténtelo de nuevo más tarde.",
+  "SERVICE.INVALID_RESPONSE": "Se recibió una respuesta no válida de un servicio externo.",
+
+  "RATE_LIMIT.EXCEEDED": "Demasiadas solicitudes. Por favor, inténtelo de nuevo más tarde.",
+  "RATE_LIMIT.IP_BLOCKED": "Su dirección IP ha sido bloqueada temporalmente debido a solicitudes excesivas."
+}
